@@ -5,18 +5,26 @@ import HeroActionImage from '../components/landing/HeroActionImage.astro';
 import { site } from '../data/navigation';
 import { siteMedia } from '../data/site-media';
 import heroImage from '../assets/images/hero/hero-action.svg';
+import heroHomePortrait from '../assets/images/hero/hero-home-portrait.png';
 ---
 
 <BaseLayout title={site.name} description={`${site.name} — ${site.logline}`}>
   <section class="border-b border-line/60 bg-paper">
-    <div class="mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14 sm:pb-10">
-      <p class="reveal text-xs font-semibold uppercase tracking-[0.25em] text-accent">Portfolio</p>
-      <h1 class="reveal reveal-delay-1 mt-4 font-display text-fluid-hero font-semibold leading-[1.08] tracking-tight text-ink">
-        {site.name}
-      </h1>
-      <p class="reveal reveal-delay-2 mt-6 max-w-3xl text-lg leading-relaxed text-ink-muted sm:text-xl">
-        {site.logline}
-      </p>
+    <div
+      class="mx-auto grid max-w-6xl gap-8 px-4 pt-10 pb-8 sm:px-6 sm:pt-14 sm:pb-10 sm:gap-10 lg:grid-cols-2 lg:items-center"
+    >
+      <div class="min-w-0">
+        <p class="reveal text-xs font-semibold uppercase tracking-[0.25em] text-accent">Portfolio</p>
+        <h1 class="reveal reveal-delay-1 mt-4 font-display text-fluid-hero font-semibold leading-[1.08] tracking-tight text-ink">
+          {site.name}
+        </h1>
+        <p class="reveal reveal-delay-2 mt-6 max-w-3xl text-lg leading-relaxed text-ink-muted sm:text-xl">
+          {site.logline}
+        </p>
+      </div>
+      <div class="reveal reveal-delay-1 min-w-0 lg:justify-self-end lg:w-full lg:max-w-xl">
+        <HeroActionImage src={heroHomePortrait} alt={siteMedia.homeHeroPortraitAlt} />
+      </div>
     </div>
   </section>
 

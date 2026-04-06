@@ -8,9 +8,12 @@ interface Props {
   /** Optional poster (same asset as media hub card for shared transitions) */
   poster?: ImageMetadata;
   posterTransitionName?: string;
+  posterAlt?: string;
+  /** Extra classes on poster image (e.g. object position for crops) */
+  posterImgClass?: string;
 }
 
-const { title, subtitle, poster, posterTransitionName } = Astro.props;
+const { title, subtitle, poster, posterTransitionName, posterAlt = '', posterImgClass } = Astro.props;
 ---
 
 <div class="border-b border-line bg-gradient-to-b from-paper via-blush/40 to-blush">
@@ -40,20 +43,20 @@ const { title, subtitle, poster, posterTransitionName } = Astro.props;
             {poster.format === 'svg' ? (
               <img
                 src={poster.src}
-                alt=""
+                alt={posterAlt}
                 width={poster.width}
                 height={poster.height}
-                class="h-auto w-full max-w-[280px] object-cover"
+                class:list={['h-auto w-full max-w-[280px] object-cover', posterImgClass]}
                 loading="eager"
                 decoding="async"
               />
             ) : (
               <Image
                 src={poster}
-                alt=""
+                alt={posterAlt}
                 widths={[200, 280, 400]}
                 sizes="280px"
-                class="h-auto w-full max-w-[280px] object-cover"
+                class:list={['h-auto w-full max-w-[280px] object-cover', posterImgClass]}
                 loading="eager"
                 decoding="async"
               />

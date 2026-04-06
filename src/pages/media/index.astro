@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { Image } from 'astro:assets';
 import videoPoster from '../../assets/images/media/video-library.svg';
-import photoPoster from '../../assets/images/media/photo-gallery.svg';
+import photoPoster from '../../assets/images/photos/headshot-primary.png';
 ---
 
 <BaseLayout title="Media" description="Video library and photo gallery — Norah Spradling.">
@@ -62,20 +62,20 @@ import photoPoster from '../../assets/images/media/photo-gallery.svg';
             {photoPoster.format === 'svg' ? (
               <img
                 src={photoPoster.src}
-                alt=""
+                alt="Norah Spradling — studio portrait"
                 width={photoPoster.width}
                 height={photoPoster.height}
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover object-[center_28%]"
                 loading="lazy"
                 decoding="async"
               />
             ) : (
               <Image
                 src={photoPoster}
-                alt=""
+                alt="Norah Spradling — studio portrait"
                 widths={[320, 480, 640]}
                 sizes="(max-width: 640px) 100vw, 50vw"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover object-[center_28%]"
                 loading="lazy"
                 decoding="async"
               />
