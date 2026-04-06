@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  /** Optional poster (same asset as media hub card for shared transitions) */
+  poster?: ImageMetadata;
+  posterTransitionName?: string;
+}
+
+const { title, subtitle, poster, posterTransitionName } = Astro.props;
+---
+
+<div class="border-b border-line bg-gradient-to-b from-paper via-blush/40 to-blush">
+  <div
+    class:list={[
+      'mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20',
+      poster && 'grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,280px)] lg:items-center lg:gap-10',
+    ]}
+  >
+    <div>
+      <h1 class="reveal font-display text-fluid-display font-semibold tracking-tight text-ink">
+        {title}
+      </h1>
+      {
+        subtitle && (
+          <p class="reveal reveal-delay-1 mt-4 max-w-2xl text-lg text-ink-muted">{subtitle}</p>
+        )
+      }
+    </div>
+    {
+      poster && (
+        <div class="reveal shrink-0 lg:justify-self-end">
+          <div
+            class="overflow-hidden rounded-2xl border border-line/70 bg-accent-soft shadow-md"
+            transition:name={posterTransitionName}
+          >
+            {poster.format === 'svg' ? (
+              <img
+                src={poster.src}
+                alt=""
+                width={poster.width}
+                height={poster.height}
+                class="h-auto w-full max-w-[280px] object-cover"
+                loading="eager"
+                decoding="async"
+              />
+            ) : (
+              <Image
+                src={poster}
+                alt=""
+                widths={[200, 280, 400]}
+                sizes="280px"
+                class="h-auto w-full max-w-[280px] object-cover"
+                loading="eager"
+                decoding="async"
+              />
+            )}
+          </div>
+        </div>
+      )
+    }
+  </div>
+</div>

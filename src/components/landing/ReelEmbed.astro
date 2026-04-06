@@ -1,0 +1,30 @@
+---
+interface Props {
+  youtubeId: string;
+  title?: string;
+}
+
+const { youtubeId, title = 'Performance reel' } = Astro.props;
+---
+
+<section class="border-b border-line/60 bg-paper" aria-labelledby="reel-heading">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <p id="reel-heading" class="reveal mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+      {title}
+    </p>
+    <div class="reveal overflow-hidden rounded-2xl border border-line bg-accent-soft shadow-lg">
+      <lite-youtube
+        class="lite-yt-full"
+        videoid={youtubeId}
+        title={title}
+        playlabel={`Play video: ${title}`}
+      />
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  lite-youtube.lite-yt-full {
+    max-width: none;
+  }
+</style>

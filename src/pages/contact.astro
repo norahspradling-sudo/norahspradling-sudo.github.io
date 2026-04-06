@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout title="Contact" description="Book Norah Spradling — email and contact form.">
+  <PageHero title="Contact & booking" subtitle="Reach out directly." />
+  <div class="mx-auto max-w-xl px-4 py-10 sm:px-6 sm:py-14">
+    <ContactForm />
+  </div>
+</BaseLayout>

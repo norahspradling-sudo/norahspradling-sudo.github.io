@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { videos, videoCategories, type VideoCategory } from '../../data/videos';
+import videoPoster from '../../assets/images/media/video-library.svg';
+
+const byCategory = videoCategories.reduce(
+  (acc, cat) => {
+    acc[cat] = videos.filter((v) => v.category === cat);
+    return acc;
+  },
+  {} as Record<VideoCategory, typeof videos>
+);
+---
+
+<BaseLayout title="Video library" description="Performance and studio videos — Norah Spradling.">
+  <PageHero
+    title="Video library"
+    subtitle="Clips organized by style and project type. Use YouTube or Vimeo embeds for fast playback."
+    poster={videoPoster}
+    posterTransitionName="media-video-poster"
+  />
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    {
+      videoCategories.map((cat) => {
+        const items = byCategory[cat];
+        if (!items.length) return null;
+        return (
+          <section class="mb-16 last:mb-0" aria-labelledby={`cat-${cat}`}>
+            <h2 id={`cat-${cat}`} class="reveal font-display text-2xl font-semibold text-ink">
+              {cat}
+            </h2>
+            <ul class="mt-8 space-y-12">
+              {items.map((v) => (
+                <li class="reveal">
+                  <div class="overflow-hidden rounded-2xl border border-line bg-accent-soft">
+                    <lite-youtube
+                      class="lite-yt-full"
+                      videoid={v.youtubeId}
+                      title={v.title}
+                      playlabel={`Play video: ${v.title}`}
+                    />
+                    <div class="border-t border-line/60 bg-paper px-4 py-4 sm:px-6">
+                      <h3 class="font-display text-lg font-semibold text-ink">{v.title}</h3>
+                      {v.note && <p class="mt-2 text-sm text-ink-muted">{v.note}</p>}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })
+    }
+  </div>
+</BaseLayout>
+
+<style is:global>
+  lite-youtube.lite-yt-full {
+    max-width: none;
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { photos, type PhotoFile } from '../../data/photos';
+import ph1 from '../../assets/images/photos/placeholder-1.svg';
+import ph2 from '../../assets/images/photos/placeholder-2.svg';
+import ph3 from '../../assets/images/photos/placeholder-3.svg';
+import ph4 from '../../assets/images/photos/placeholder-4.svg';
+import photoPoster from '../../assets/images/media/photo-gallery.svg';
+
+const photoMeta: Record<PhotoFile, ImageMetadata> = {
+  'placeholder-1': ph1,
+  'placeholder-2': ph2,
+  'placeholder-3': ph3,
+  'placeholder-4': ph4,
+};
+
+const sections = [
+  { id: 'headshot-commercial', title: 'Headshots — commercial', filter: 'headshot-commercial' as const },
+  { id: 'headshot-dramatic', title: 'Headshots — dramatic', filter: 'headshot-dramatic' as const },
+  { id: 'body', title: 'Body shots', filter: 'body' as const },
+  { id: 'production', title: 'Production stills', filter: 'production' as const },
+];
+---
+
+<BaseLayout title="Photo gallery" description="Headshots, body shots, and production stills — Norah Spradling.">
+  <PageHero
+    title="Photo gallery"
+    subtitle="Replace placeholders under src/assets/images/photos/ and update src/data/photos.ts."
+    poster={photoPoster}
+    posterTransitionName="media-photo-poster"
+  />
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    {
+      sections.map((sec) => {
+        const items = photos.filter((p) => p.category === sec.filter);
+        if (!items.length) return null;
+        return (
+          <section class="mb-16 last:mb-0" id={sec.id} aria-labelledby={`h-${sec.id}`}>
+            <h2 id={`h-${sec.id}`} class="reveal font-display text-2xl font-semibold text-ink">
+              {sec.title}
+            </h2>
+            <ul class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((p) => {
+                const meta = photoMeta[p.file];
+                const isSvg = meta.format === 'svg';
+                return (
+                  <li class="reveal">
+                    <div class="overflow-hidden rounded-xl border border-line bg-accent-soft">
+                      <div class="aspect-[3/4] w-full sm:aspect-[4/5]">
+                        {isSvg ? (
+                          <img
+                            src={meta.src}
+                            alt={p.alt}
+                            width={meta.width}
+                            height={meta.height}
+                            class="h-full w-full object-cover"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ) : (
+                          <Image
+                            src={meta}
+                            alt={p.alt}
+                            widths={[400, 600, 800]}
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            class="h-full w-full object-cover"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        )}
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })
+    }
+  </div>
+</BaseLayout>

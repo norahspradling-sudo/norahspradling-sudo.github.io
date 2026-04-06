@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-family-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-family-body: "Literata", ui-serif, Georgia, serif;
+
+  /* Canvas / anchor / flow / spark — warm editorial palette */
+  --color-paper: #fdfbf7;
+  --color-blush: #f5ebea;
+  --color-ink: #2e1629;
+  --color-ink-muted: #6b5a66;
+  --color-accent: #9a002f;
+  --color-accent-hover: #7a0025;
+  --color-accent-soft: #5f2f48;
+  --color-line: rgb(154 0 47 / 0.22);
+  --color-on-accent: #fdfbf7;
+
+  --spacing-safe-top: env(safe-area-inset-top, 0px);
+  --spacing-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --spacing-safe-left: env(safe-area-inset-left, 0px);
+  --spacing-safe-right: env(safe-area-inset-right, 0px);
+
+  /* Sticky header offset for anchor links and scroll-into-view */
+  --header-offset: 5rem;
+
+  /* Fluid typography (Fraunces display) */
+  --text-fluid-display: clamp(2.25rem, 4vw + 1.25rem, 3rem);
+  --text-fluid-hero: clamp(2.5rem, 7vw, 4rem);
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth bg-paper text-ink antialiased;
+    font-family: var(--font-family-body);
+    scroll-padding-top: var(--header-offset);
+  }
+
+  body {
+    @apply min-h-dvh;
+    padding-top: var(--spacing-safe-top);
+    padding-bottom: var(--spacing-safe-bottom);
+    padding-left: var(--spacing-safe-left);
+    padding-right: var(--spacing-safe-right);
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  button,
+  a[href],
+  summary {
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-family-display);
+  }
+
+  .tap-target {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center;
+  }
+
+  .text-fluid-display {
+    font-size: var(--text-fluid-display);
+  }
+
+  .text-fluid-hero {
+    font-size: var(--text-fluid-hero);
+  }
+
+  /*
+   * Editorial entrance: soft rise + fade, slow deceleration (reads “polished” not “bouncy”).
+   */
+  .reveal {
+    @apply motion-safe:opacity-0 motion-safe:translate-y-5;
+    transition-property: opacity, transform;
+    transition-duration: 1.35s;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.is-visible {
+    @apply motion-safe:opacity-100 motion-safe:translate-y-0;
+  }
+
+  /* Stagger: use on sequential siblings (hero lines, page titles) */
+  .reveal-delay-1 {
+    transition-delay: 0.18s;
+  }
+
+  .reveal-delay-2 {
+    transition-delay: 0.38s;
+  }
+
+  .reveal-delay-3 {
+    transition-delay: 0.58s;
+  }
+
+  .reveal-delay-4 {
+    transition-delay: 0.78s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-delay-1,
+    .reveal-delay-2,
+    .reveal-delay-3,
+    .reveal-delay-4 {
+      @apply opacity-100 translate-y-0 transition-none;
+      transition-delay: 0s !important;
+    }
+  }
+}

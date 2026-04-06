@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReelEmbed from '../components/landing/ReelEmbed.astro';
+import HeroActionImage from '../components/landing/HeroActionImage.astro';
+import { site } from '../data/navigation';
+import { siteMedia } from '../data/site-media';
+import heroImage from '../assets/images/hero/hero-action.svg';
+---
+
+<BaseLayout title={site.name} description={`${site.name} — ${site.logline}`}>
+  <section class="border-b border-line/60 bg-paper">
+    <div class="mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14 sm:pb-10">
+      <p class="reveal text-xs font-semibold uppercase tracking-[0.25em] text-accent">Portfolio</p>
+      <h1 class="reveal reveal-delay-1 mt-4 font-display text-fluid-hero font-semibold leading-[1.08] tracking-tight text-ink">
+        {site.name}
+      </h1>
+      <p class="reveal reveal-delay-2 mt-6 max-w-3xl text-lg leading-relaxed text-ink-muted sm:text-xl">
+        {site.logline}
+      </p>
+    </div>
+  </section>
+
+  <ReelEmbed youtubeId={siteMedia.reelYoutubeId} title="Performance reel" />
+
+  <section class="border-b border-line/60 bg-paper">
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <p class="reveal mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">My work</p>
+      <a
+        href={siteMedia.latestWorkHref}
+        class="reveal flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/15 bg-accent-soft px-4 py-3 text-sm text-paper transition hover:border-white/25 sm:px-5"
+      >
+        <span class="font-semibold uppercase tracking-wider text-paper">{siteMedia.latestWorkLabel}</span>
+        <span class="text-paper/80">See new clips in the video library →</span>
+      </a>
+      <div class="reveal mt-4 rounded-xl border border-line/70 bg-paper px-4 py-3 sm:px-5">
+        <p class="text-[0.65rem] font-semibold uppercase tracking-[0.23em] text-accent">News</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+          New performances, collaborations, and behind-the-scenes updates are posted regularly in the media library.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line/60 bg-paper">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:gap-12 sm:px-6 sm:py-20 lg:grid-cols-2 lg:items-center">
+      <div class="reveal order-2 flex flex-col justify-center lg:order-1">
+        <div class="reveal flex flex-wrap gap-4">
+          <a
+            href="/resume"
+            class="tap-target inline-flex min-h-12 items-center justify-center rounded-full border border-ink bg-transparent px-8 text-sm font-semibold text-ink shadow-md transition-[color,background-color,border-color,box-shadow] duration-200 hover:border-accent-soft hover:bg-accent-soft hover:text-on-accent"
+          >
+            View resume
+          </a>
+          <a
+            href="/contact"
+            class="tap-target inline-flex min-h-12 items-center justify-center rounded-full border border-ink bg-transparent px-8 text-sm font-semibold text-ink transition-[color,background-color,border-color] duration-200 hover:border-accent-soft hover:bg-accent-soft hover:text-on-accent"
+          >
+            Book / contact
+          </a>
+        </div>
+      </div>
+      <div class="reveal order-1 lg:order-2">
+        <HeroActionImage src={heroImage} alt={siteMedia.heroImageAlt} parallax />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

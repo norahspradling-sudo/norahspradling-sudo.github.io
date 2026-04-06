@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="NS">
+  <rect class="bg" width="128" height="128" rx="26" />
+  <text
+    x="50%"
+    y="50%"
+    text-anchor="middle"
+    dominant-baseline="central"
+    font-family="Georgia, 'Times New Roman', Times, ui-serif, serif"
+    font-size="52"
+    font-weight="700"
+    letter-spacing="-0.04em"
+    class="fg"
+  >
+    NS
+  </text>
+  <style>
+    .bg {
+      fill: #fdfbf7;
+    }
+    .fg {
+      fill: #2e1629;
+    }
+  </style>
+</svg>

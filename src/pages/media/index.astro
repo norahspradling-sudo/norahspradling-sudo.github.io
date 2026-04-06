@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { Image } from 'astro:assets';
+import videoPoster from '../../assets/images/media/video-library.svg';
+import photoPoster from '../../assets/images/media/photo-gallery.svg';
+---
+
+<BaseLayout title="Media" description="Video library and photo gallery — Norah Spradling.">
+  <PageHero title="Media" subtitle="Reels, clips, and stills — organized for casting and collaborators." />
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <ul class="grid gap-6 sm:grid-cols-2">
+      <li class="reveal">
+        <a
+          href="/media/videos"
+          class="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-accent-soft transition hover:border-accent hover:shadow-md"
+        >
+          <div
+            class="aspect-[16/10] w-full shrink-0 border-b border-white/10 bg-ink/20"
+            transition:name="media-video-poster"
+          >
+            {videoPoster.format === 'svg' ? (
+              <img
+                src={videoPoster.src}
+                alt=""
+                width={videoPoster.width}
+                height={videoPoster.height}
+                class="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <Image
+                src={videoPoster}
+                alt=""
+                widths={[320, 480, 640]}
+                sizes="(max-width: 640px) 100vw, 50vw"
+                class="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+          </div>
+          <div class="flex flex-1 flex-col p-8">
+            <h2 class="font-display text-2xl font-semibold text-paper group-hover:text-accent">Video library</h2>
+            <p class="mt-3 flex-1 text-paper/75">
+              Contemporary, jazz, commercial, stage, music videos, concept films, and raw studio footage.
+            </p>
+            <span class="mt-6 text-sm font-semibold text-accent group-hover:text-accent-hover">Open →</span>
+          </div>
+        </a>
+      </li>
+      <li class="reveal">
+        <a
+          href="/media/photos"
+          class="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-accent-soft transition hover:border-accent hover:shadow-md"
+        >
+          <div
+            class="aspect-[16/10] w-full shrink-0 border-b border-white/10 bg-ink/20"
+            transition:name="media-photo-poster"
+          >
+            {photoPoster.format === 'svg' ? (
+              <img
+                src={photoPoster.src}
+                alt=""
+                width={photoPoster.width}
+                height={photoPoster.height}
+                class="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <Image
+                src={photoPoster}
+                alt=""
+                widths={[320, 480, 640]}
+                sizes="(max-width: 640px) 100vw, 50vw"
+                class="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+          </div>
+          <div class="flex flex-1 flex-col p-8">
+            <h2 class="font-display text-2xl font-semibold text-paper group-hover:text-accent">Photo gallery</h2>
+            <p class="mt-3 flex-1 text-paper/75">
+              Headshots, body shots, and production stills — optimized for quick loading on mobile.
+            </p>
+            <span class="mt-6 text-sm font-semibold text-accent group-hover:text-accent-hover">Open →</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </div>
+</BaseLayout>

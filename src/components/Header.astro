@@ -1,0 +1,401 @@
+---
+import { mainNav, site } from '../data/navigation';
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(href: string): boolean {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(href + '/');
+}
+
+/** Among sibling links, only the longest matching path is active (avoids /media and /media/videos both “active”). */
+function isActiveChild(href: string, peerHrefs: string[]): boolean {
+  if (href === '/') return pathname === '/';
+  const sorted = [...new Set(peerHrefs)].sort((a, b) => b.length - a.length);
+  for (const h of sorted) {
+    if (pathname === h || pathname.startsWith(h + '/')) {
+      return h === href;
+    }
+  }
+  return false;
+}
+---
+
+<header
+  class="site-header sticky top-0 z-50 border-b border-white/15 bg-accent-soft shadow-md"
+  style="padding-top: max(0.5rem, env(safe-area-inset-top));"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a
+      href="/"
+      class="font-display flex items-center gap-2 text-xl font-semibold tracking-tight text-paper transition-colors hover:text-paper/85 sm:gap-2.5 sm:text-2xl"
+    >
+      <img
+        src="/norah%20dance%20icon.png"
+        alt=""
+        class="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11"
+        width="44"
+        height="44"
+        loading="eager"
+        fetchpriority="high"
+      />
+      {site.name}
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+      {
+        mainNav.map((item) =>
+          'href' in item ? (
+            <a
+              href={item.href}
+              data-magnetic={item.href !== '/contact' && item.href !== '/resume' && item.href !== '/about' ? true : undefined}
+              class:list={[
+                'rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                isActive(item.href)
+                  ? 'bg-white/15 text-paper'
+                  : 'text-paper/85 hover:bg-white/10 hover:text-paper',
+              ]}
+            >
+              {item.label}
+            </a>
+          ) : (
+            <div class="group relative">
+              <button
+                type="button"
+                class="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-paper/85 transition-colors hover:text-paper"
+                aria-expanded="false"
+                aria-haspopup="true"
+                data-dropdown-trigger
+              >
+                {item.label}
+                <span class="text-xs opacity-70" aria-hidden="true">
+                  ▾
+                </span>
+              </button>
+              <div
+                class="invisible absolute left-0 top-full z-20 mt-1 min-w-[12rem] translate-y-1 rounded-lg border border-line bg-paper p-2 opacity-0 shadow-lg transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
+                role="menu"
+              >
+                {item.children.map((child) => {
+                  const peers = item.children.map((c) => c.href);
+                  return (
+                  <a
+                    href={child.href}
+                    role="menuitem"
+                    class:list={[
+                      'block rounded-md px-3 py-2 text-sm transition-[color,background-color,transform] duration-200 hover:translate-x-1',
+                      isActiveChild(child.href, peers)
+                        ? 'bg-ink font-medium text-paper'
+                        : 'text-ink-muted hover:bg-blush/80 hover:text-ink',
+                    ]}
+                  >
+                    {child.label}
+                  </a>
+                  );
+                })}
+              </div>
+            </div>
+          )
+        )
+      }
+    </nav>
+
+    <button
+      type="button"
+      class="burger-btn tap-target rounded-lg border border-white/20 bg-white/5 text-paper shadow-sm transition-[color,background-color,box-shadow] duration-200 hover:bg-white/10 lg:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      id="mobile-nav-open"
+      data-mobile-open
+    >
+      <span class="sr-only">Open menu</span>
+      <span class="burger-icon" aria-hidden="true">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </span>
+    </button>
+  </div>
+
+  <dialog
+    id="mobile-nav"
+    class="fixed inset-0 z-[100] m-0 h-full max-h-none w-full max-w-none border-0 bg-paper p-0"
+    aria-labelledby="mobile-nav-title"
+  >
+    <div class="flex h-full flex-col" style="padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);">
+      <div class="flex items-center justify-between border-b border-line px-4 py-3 sm:px-6">
+        <p id="mobile-nav-title" class="font-display text-lg font-semibold">
+          Menu
+        </p>
+        <button
+          type="button"
+          class="tap-target rounded-lg border border-line bg-paper text-ink"
+          data-mobile-close
+        >
+          <span class="sr-only">Close menu</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <nav
+        class="flex-1 overflow-y-auto px-4 py-4 sm:px-6"
+        aria-label="Mobile primary"
+        data-mobile-nav-scroll
+      >
+        <ul class="flex flex-col gap-1">
+          {
+            mainNav.map((item) =>
+              'href' in item ? (
+                <li>
+                  <a
+                    href={item.href}
+                    data-magnetic={item.href !== '/contact' && item.href !== '/resume' && item.href !== '/about' ? true : undefined}
+                    class:list={[
+                      'block rounded-lg px-3 py-3 text-base font-medium transition-transform duration-200 hover:translate-x-1',
+                      isActive(item.href) ? 'bg-ink text-paper' : 'text-ink',
+                    ]}
+                    data-mobile-link
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ) : (
+                <li class="pt-2">
+                  <p class="px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                    {item.label}
+                  </p>
+                  <ul class="flex flex-col gap-0.5 border-l border-line/80 pl-2">
+                    {item.children.map((child) => {
+                      const peers = item.children.map((c) => c.href);
+                      return (
+                      <li>
+                        <a
+                          href={child.href}
+                          class:list={[
+                            'block rounded-lg px-3 py-2.5 text-[15px] transition-transform duration-200 hover:translate-x-1',
+                            isActiveChild(child.href, peers)
+                              ? 'font-semibold text-accent'
+                              : 'text-ink-muted hover:text-accent-hover',
+                          ]}
+                          data-mobile-link
+                        >
+                          {child.label}
+                        </a>
+                      </li>
+                      );
+                    })}
+                  </ul>
+                </li>
+              )
+            )
+          }
+        </ul>
+      </nav>
+    </div>
+  </dialog>
+</header>
+
+<script>
+  /** Re-bind after View Transitions: first-load script only runs once; new header DOM needs fresh listeners. */
+  let mobileNavAbort: AbortController | null = null;
+
+  function initMobileNav() {
+    mobileNavAbort?.abort();
+    mobileNavAbort = new AbortController();
+    const { signal } = mobileNavAbort;
+
+    const dialog = document.getElementById('mobile-nav') as HTMLDialogElement | null;
+    const openBtn = document.querySelector('[data-mobile-open]');
+    const closeBtn = document.querySelector('[data-mobile-close]');
+    const links = document.querySelectorAll('[data-mobile-link]');
+
+    if (!dialog || !openBtn || !closeBtn) return;
+
+    const supportsDialog = typeof dialog.showModal === 'function';
+
+    const open = () => {
+      if (supportsDialog) {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const close = () => {
+      if (supportsDialog) {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    };
+
+    openBtn.addEventListener('click', open, { signal });
+    closeBtn.addEventListener('click', close, { signal });
+
+    dialog.addEventListener(
+      'click',
+      (e) => {
+        if (e.target === dialog) close();
+      },
+      { signal }
+    );
+
+    dialog.addEventListener(
+      'cancel',
+      (e) => {
+        e.preventDefault();
+        close();
+      },
+      { signal }
+    );
+
+    const onKeydown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && dialog.open) close();
+    };
+    document.addEventListener('keydown', onKeydown, { signal });
+
+    links.forEach((a) => a.addEventListener('click', () => close(), { signal }));
+
+    const scrollEl = document.querySelector('[data-mobile-nav-scroll]');
+    let touchStartY = 0;
+    const SWIPE_CLOSE_PX = 72;
+
+    scrollEl?.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true, signal }
+    );
+
+    scrollEl?.addEventListener(
+      'touchend',
+      (e) => {
+        if (!dialog.open) return;
+        const el = scrollEl as HTMLElement;
+        if (el.scrollTop > 0) return;
+        const endY = e.changedTouches[0].clientY;
+        if (endY - touchStartY > SWIPE_CLOSE_PX) close();
+      },
+      { passive: true, signal }
+    );
+  }
+
+  document.addEventListener('astro:after-swap', () => {
+    const dialog = document.getElementById('mobile-nav') as HTMLDialogElement | null;
+    if (dialog?.open) {
+      if (typeof dialog.close === 'function') dialog.close();
+      document.body.style.overflow = '';
+    }
+    const openBtn = document.querySelector('[data-mobile-open]');
+    openBtn?.setAttribute('aria-expanded', 'false');
+  });
+
+  document.addEventListener('astro:page-load', initMobileNav);
+  initMobileNav();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+  }
+
+  .burger-icon {
+    display: flex;
+    height: 1.125rem;
+    width: 1.375rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .burger-line {
+    display: block;
+    height: 2px;
+    width: 1.125rem;
+    border-radius: 1px;
+    background-color: currentColor;
+    transform-origin: center;
+    transition:
+      transform 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.22s ease;
+  }
+
+  /* Hover: lines drift horizontally (staggered), only while menu is closed */
+  .burger-btn[aria-expanded='false']:hover .burger-line:nth-child(1) {
+    transform: translateX(-4px);
+  }
+
+  .burger-btn[aria-expanded='false']:hover .burger-line:nth-child(2) {
+    transform: translateX(5px);
+  }
+
+  .burger-btn[aria-expanded='false']:hover .burger-line:nth-child(3) {
+    transform: translateX(-4px);
+  }
+
+  /* Open: morph to X */
+  .burger-btn[aria-expanded='true'] .burger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .burger-btn[aria-expanded='true'] .burger-line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .burger-btn[aria-expanded='true'] .burger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  dialog#mobile-nav::backdrop {
+    background: rgb(46 22 41 / 0.45);
+  }
+
+  /* Smooth open: backdrop fades in, panel eases up slightly */
+  dialog#mobile-nav[open] {
+    animation: mobile-nav-panel-in 0.42s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  }
+
+  dialog#mobile-nav[open]::backdrop {
+    animation: mobile-nav-backdrop-in 0.42s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  }
+
+  @keyframes mobile-nav-panel-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes mobile-nav-backdrop-in {
+    from {
+      background: rgb(46 22 41 / 0);
+    }
+
+    to {
+      background: rgb(46 22 41 / 0.45);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog#mobile-nav[open],
+    dialog#mobile-nav[open]::backdrop {
+      animation: none;
+    }
+
+    .burger-line {
+      transition-duration: 0.01ms;
+    }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { aboutContent } from '../../data/about';
+---
+
+<BaseLayout title="About" description="About Norah Spradling — movement, energy, and current work.">
+  <PageHero title="About" subtitle="Energy and intent matter as much as technique." />
+  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="reveal space-y-6 text-lg leading-relaxed text-ink-muted">
+      {aboutContent.narrative.split('\n\n').map((p) => <p>{p}</p>)}
+    </div>
+    <section class="reveal mt-14" aria-labelledby="current-heading">
+      <h2 id="current-heading" class="font-display text-xl font-semibold text-accent">
+        Current projects
+      </h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-ink-muted marker:text-accent">
+        {aboutContent.currentProjects.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
