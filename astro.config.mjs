@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://norahspradling-sudo.github.io',
+  site: 'https://norahspradling.com',
   output: 'static',
   redirects: {
     '/cv': '/resume#cv',
