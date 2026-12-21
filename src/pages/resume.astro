@@ -4,109 +4,68 @@ import PageHero from '../components/PageHero.astro';
 import { resumeData } from '../data/resume';
 ---
 
-<BaseLayout title="Resume" description="Performance resume and credits — Norah Spradling.">
-  <PageHero
-    title="Resume"
-    subtitle="Download a PDF for casting packets. On-screen version is grouped for quick scanning."
-  />
-  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-    <section class="reveal mb-12" aria-labelledby="resume-pdf-heading">
-      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="resume-pdf-heading" class="font-display text-xl font-semibold text-accent">
-          Resume PDF
-        </h2>
-        <div class="flex flex-wrap gap-2">
-          <a
-            href="/resume.pdf"
-            class="tap-target inline-flex min-h-11 items-center justify-center rounded-full border border-ink bg-ink px-5 text-sm font-semibold text-paper transition-[color,background-color,border-color] duration-200 hover:border-accent hover:bg-accent hover:text-on-accent"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Open in new tab
-          </a>
-          <a
-            href="/resume.pdf"
-            class="tap-target inline-flex min-h-11 items-center justify-center rounded-full border border-ink bg-ink px-5 text-sm font-semibold text-paper transition-[color,background-color,border-color] duration-200 hover:border-accent hover:bg-accent hover:text-on-accent"
-            download
-          >
-            Download PDF
-          </a>
+<BaseLayout title="Resume & CV" description="Resume and CV — Norah Spradling.">
+  <PageHero title="Resume & CV" />
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <section id="resume" class="scroll-mt-24" aria-labelledby="resume-heading">
+      <h2 id="resume-heading" class="reveal font-display text-2xl font-semibold text-ink">
+        Resume
+      </h2>
+      <a
+        href="/resume.pdf"
+        class="reveal group mt-6 grid overflow-hidden rounded-2xl border border-line bg-paper transition hover:border-ink/40 hover:shadow-md md:grid-cols-[minmax(0,20rem)_1fr] md:items-stretch"
+      >
+        <div class="relative aspect-video w-full overflow-hidden bg-paper md:aspect-auto md:min-h-[11rem]">
+          <img
+            src="/resume-preview.jpg"
+            alt="First page of Norah Spradling’s resume"
+            width="927"
+            height="1200"
+            class="absolute inset-0 h-full w-full object-cover object-top"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-      </div>
-
-      <div class="overflow-hidden rounded-2xl border border-white/15 bg-accent-soft">
-        <iframe
-          src="/resume.pdf#view=FitH"
-          title="Norah Spradling resume PDF"
-          class="h-[70dvh] min-h-[520px] w-full bg-paper"
-        ></iframe>
-      </div>
-
-      <p class="mt-3 text-sm text-ink-muted">
-        If the PDF preview does not appear on your device, use
-        <a
-          href="/resume.pdf"
-          class="font-semibold text-accent underline-offset-2 hover:underline"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open in new tab
-        </a>
-        or download it directly.
-      </p>
+        <div class="flex flex-1 flex-col justify-center px-4 py-5 sm:px-6">
+          <h3 class="font-display text-xl font-semibold text-ink">Digital Media & Marketing</h3>
+          <p class="mt-2 text-sm text-ink-muted">
+            Education, professional experience, creative media, leadership, and awards.
+          </p>
+          <span class="mt-4 text-sm font-semibold text-ink group-hover:text-ink/70">Open →</span>
+        </div>
+      </a>
     </section>
 
-    <section class="reveal mb-14" aria-labelledby="perf-heading">
-      <h2 id="perf-heading" class="font-display text-xl font-semibold text-accent">
-        Performance credits
+    <section id="cv" class="mt-16 scroll-mt-24" aria-labelledby="cv-heading">
+      <h2 id="cv-heading" class="reveal font-display text-2xl font-semibold text-ink">
+        CV
       </h2>
-
-      <h3 class="mt-8 text-sm font-semibold uppercase tracking-wider text-ink-muted">Stage</h3>
-      <ul class="mt-3 space-y-3 text-ink-muted">
-        {resumeData.performance.stage.map((c) => (
-          <li>
-            <span class="font-medium text-ink">{c.title}</span> — {c.detail}
-          </li>
-        ))}
-      </ul>
-
-      <h3 class="mt-8 text-sm font-semibold uppercase tracking-wider text-ink-muted">Film / TV</h3>
-      <ul class="mt-3 space-y-3 text-ink-muted">
-        {resumeData.performance.filmTv.map((c) => (
-          <li>
-            <span class="font-medium text-ink">{c.title}</span> — {c.detail}
-          </li>
-        ))}
-      </ul>
-
-      <h3 class="mt-8 text-sm font-semibold uppercase tracking-wider text-ink-muted">Music videos</h3>
-      <ul class="mt-3 space-y-3 text-ink-muted">
-        {resumeData.performance.musicVideos.map((c) => (
-          <li>
-            <span class="font-medium text-ink">{c.title}</span> — {c.detail}
-          </li>
-        ))}
-      </ul>
+      <a
+        href="/cv.pdf"
+        class="reveal group mt-6 grid overflow-hidden rounded-2xl border border-line bg-paper transition hover:border-ink/40 hover:shadow-md md:grid-cols-[minmax(0,20rem)_1fr] md:items-stretch"
+      >
+        <div class="relative aspect-video w-full overflow-hidden bg-paper md:aspect-auto md:min-h-[11rem]">
+          <img
+            src="/cv-preview.jpg"
+            alt="First page of Norah Spradling’s CV"
+            width="927"
+            height="1200"
+            class="absolute inset-0 h-full w-full object-cover object-top"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="flex flex-1 flex-col justify-center px-4 py-5 sm:px-6">
+          <h3 class="font-display text-xl font-semibold text-ink">Curriculum Vitae</h3>
+          <p class="mt-2 text-sm text-ink-muted">
+            Education, awards, performance credits, choreography, film, and teaching experience.
+          </p>
+          <span class="mt-4 text-sm font-semibold text-ink group-hover:text-ink/70">Open →</span>
+        </div>
+      </a>
     </section>
 
-    <section class="reveal mb-14" aria-labelledby="train-heading">
-      <h2 id="train-heading" class="font-display text-xl font-semibold text-accent">
-        Training
-      </h2>
-      <ul class="mt-4 list-disc space-y-2 pl-5 text-ink-muted marker:text-accent">
-        {resumeData.training.map((t) => (
-          <li>{t}</li>
-        ))}
-      </ul>
-      <h3 class="mt-8 text-sm font-semibold uppercase tracking-wider text-ink-muted">Mentors / choreographers</h3>
-      <ul class="mt-3 list-disc space-y-2 pl-5 text-ink-muted marker:text-accent">
-        {resumeData.mentors.map((m) => (
-          <li>{m}</li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="reveal mb-14" aria-labelledby="skills-heading">
+    <section class="reveal mt-16 mb-14" aria-labelledby="skills-heading">
       <h2 id="skills-heading" class="font-display text-xl font-semibold text-accent">
         Special skills
       </h2>

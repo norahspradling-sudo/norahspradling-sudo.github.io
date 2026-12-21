@@ -1,14 +1,20 @@
-export type Credit = { title: string; detail: string };
-
 export const resumeData = {
-  performance: {
-    stage: [{ title: 'Show title (placeholder)', detail: 'Role · Venue · Year' }] as Credit[],
-    filmTv: [{ title: 'Project (placeholder)', detail: 'Role · Director · Year' }] as Credit[],
-    musicVideos: [{ title: 'Artist — Track (placeholder)', detail: 'Dancer · Year' }] as Credit[],
-  },
-  training: ['Studio / program (placeholder)', 'Intensive (placeholder)'],
-  mentors: ['Mentor or choreographer name (placeholder)'],
-  skills: ['Partnering', 'Floorwork', 'Acting (replace)'],
+  skills: [
+    'Adobe Creative Cloud',
+    'MS Office 365',
+    'Grant Writing',
+    'Budgeting',
+    'Choreography Development',
+    'Children’s Dance Education',
+    'Problem Solving',
+    'Critical Thinking',
+    'House Support Roles (Theatre)',
+    'Videography',
+    'Photography',
+    'Customer Service',
+    'Mailchimp',
+    'Social Media Management (Instagram, Facebook, TikTok)',
+  ],
   stats: {
     height: '—',
     eyes: '—',

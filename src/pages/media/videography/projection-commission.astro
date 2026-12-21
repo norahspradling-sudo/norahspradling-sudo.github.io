@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import VideoEmbed from '../../../components/VideoEmbed.astro';
+import { videos, projectionCommissionProject } from '../../../data/videos';
+
+
+const commissionVideos = videos.filter((v) => v.category === 'Projection Commission');
+---
+
+<BaseLayout
+  title="Projection Commission"
+  description="Projection Commission videos — Norah Spradling."
+>
+  <PageHero title="Projection Commission" />
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <p class="reveal">
+      <a
+        href="/media/videography#stage"
+        class="text-sm font-semibold text-ink underline-offset-4 hover:underline"
+      >
+        ← Videography
+      </a>
+    </p>
+    <h2 class="reveal mt-6 font-display text-2xl font-semibold text-ink">
+      {projectionCommissionProject.title}
+    </h2>
+    <p class="reveal mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted">
+      {projectionCommissionProject.summary}
+    </p>
+    <ul class="mt-8 space-y-12">
+      {
+        commissionVideos.map((v) => (
+          <li class="reveal">
+            <VideoEmbed title={v.title} youtubeId={v.youtubeId} note={v.note} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

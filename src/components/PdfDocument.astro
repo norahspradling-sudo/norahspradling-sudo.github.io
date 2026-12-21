@@ -1,0 +1,51 @@
+---
+interface Props {
+  id: string;
+  heading: string;
+  /** Path to a PDF in public/, e.g. /cv.pdf */
+  href: string;
+  downloadName: string;
+  iframeTitle: string;
+}
+
+const { id, heading, href, downloadName, iframeTitle } = Astro.props;
+const buttonClass =
+  'tap-target inline-flex min-h-11 items-center justify-center rounded-full border border-ink bg-ink px-5 text-sm font-semibold text-paper transition-[color,background-color,border-color] duration-200 hover:border-accent hover:bg-accent hover:text-on-accent';
+---
+
+<section class="reveal mb-12 scroll-mt-24" id={id} aria-labelledby={`${id}-heading`}>
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <h2 id={`${id}-heading`} class="font-display text-xl font-semibold text-accent">
+      {heading}
+    </h2>
+    <div class="flex flex-wrap gap-2">
+      <a href={href} class={buttonClass} target="_blank" rel="noopener noreferrer">
+        Open in new tab
+      </a>
+      <a href={href} class={buttonClass} download={downloadName}>
+        Download PDF
+      </a>
+    </div>
+  </div>
+
+  <div class="overflow-hidden rounded-2xl border border-white/15 bg-accent-soft">
+    <iframe
+      src={`${href}#view=FitH`}
+      title={iframeTitle}
+      class="h-[70dvh] min-h-[520px] w-full bg-paper"
+    ></iframe>
+  </div>
+
+  <p class="mt-3 text-sm text-ink-muted">
+    If the PDF preview does not appear on your device, use
+    <a
+      href={href}
+      class="font-semibold text-accent underline-offset-2 hover:underline"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Open in new tab
+    </a>
+    or download it directly.
+  </p>
+</section>

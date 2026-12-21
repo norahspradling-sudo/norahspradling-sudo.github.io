@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import {
+  videos,
+  videoCategories,
+  projectionCommissionProject,
+  ruminationProject,
+  type VideoCategory,
+} from '../../data/videos';
+
+const byCategory = videoCategories.reduce(
+  (acc, cat) => {
+    acc[cat] = videos.filter((v) => v.category === cat);
+    return acc;
+  },
+  {} as Record<VideoCategory, typeof videos>
+);
+
+const commissionVideos = byCategory['Projection Commission'];
+const ruminationVideos = byCategory['Rumination'];
+---
+
+<BaseLayout
+  title="Videography"
+  description="Videography — Norah Spradling."
+>
+  <PageHero title="Videography" />
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    {
+      commissionVideos.length > 0 && (
+        <section id="stage" class="scroll-mt-24" aria-labelledby="h-stage">
+          <h2 id="h-stage" class="reveal font-display text-2xl font-semibold text-ink">
+            Projection Commission
+          </h2>
+          <ProjectCard {...projectionCommissionProject} />
+        </section>
+      )
+    }
+
+    {
+      ruminationVideos.length > 0 && (
+        <section
+          id="screendance"
+          class:list={['scroll-mt-24', commissionVideos.length > 0 && 'mt-16']}
+          aria-labelledby="h-screendance"
+        >
+          <h2 id="h-screendance" class="reveal font-display text-2xl font-semibold text-ink">
+            Screendance
+          </h2>
+          <ProjectCard {...ruminationProject} />
+        </section>
+      )
+    }
+
+    <section
+      id="video"
+      class:list={[
+        'scroll-mt-24',
+        (commissionVideos.length > 0 || ruminationVideos.length > 0) && 'mt-16',
+      ]}
+      aria-labelledby="h-video"
+    >
+      <h2 id="h-video" class="reveal font-display text-2xl font-semibold text-ink">
+        Video
+      </h2>
+      <p class="reveal mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted">
+        More examples are available upon request, but due to permissions and privacy they are not available on this site.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { performanceVideos } from '../../data/performance-videos';
+
+const rows: (typeof performanceVideos)[] = [];
+for (let i = 0; i < performanceVideos.length; i += 2) {
+  rows.push(performanceVideos.slice(i, i + 2));
+}
+---
+
+<BaseLayout
+  title="Video gallery"
+  description="Performance videos — Norah Spradling."
+>
+  <PageHero title="Video gallery" />
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <section class="flex flex-col gap-4" aria-label="Performance videos">
+      {rows.map((row) => (
+        <div class="flex flex-col gap-4 md:flex-row">
+          {row.map((item) => (
+            <div
+              class:list={[
+                'reveal min-w-0 overflow-hidden rounded-xl border border-line bg-accent-soft',
+                row.length === 1 ? 'md:w-[calc((100%-1rem)/2)]' : 'md:flex-1',
+              ]}
+            >
+              {item.youtubeId ? (
+                <lite-youtube
+                  class="lite-yt-full"
+                  videoid={item.youtubeId}
+                  title={item.title}
+                  playlabel={`Play video: ${item.title}`}
+                />
+              ) : (
+                <video
+                  class="aspect-video h-auto w-full bg-ink object-cover"
+                  controls
+                  controlslist="nodownload"
+                  playsinline
+                  preload="metadata"
+                  poster={item.poster}
+                  aria-label={item.title}
+                  oncontextmenu="return false"
+                >
+                  <source src={item.src} type="video/mp4" />
+                </video>
+              )}
+              <div class="border-t border-line/60 bg-paper px-4 py-4 sm:px-6">
+                <h2 class="font-display text-lg font-semibold text-ink">{item.title}</h2>
+                <p class="mt-1 text-sm text-ink-muted">{item.credit}</p>
+                {item.dancers && <p class="mt-1 text-sm text-ink-muted">{item.dancers}</p>}
+                {item.music && <p class="mt-1 text-sm text-ink-muted">{item.music}</p>}
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+    </section>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  lite-youtube.lite-yt-full {
+    max-width: none;
+  }
+</style>

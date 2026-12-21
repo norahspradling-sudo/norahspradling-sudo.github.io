@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { performancePhotos } from '../../data/performance-photos';
+
+const photoGlob = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/images/performance/*.jpg',
+  { eager: true }
+);
+
+const photoMeta = Object.fromEntries(
+  Object.entries(photoGlob).map(([path, mod]) => [path.split('/').pop()!, mod.default])
+) as Record<string, ImageMetadata>;
+
+const gallery = performancePhotos
+  .map((item) => ({ ...item, meta: photoMeta[item.file] }))
+  .filter((item) => item.meta);
+
+const rows: (typeof gallery)[] = [];
+for (let i = 0; i < gallery.length; ) {
+  const size = gallery.length - i === 3 ? 3 : 2;
+  rows.push(gallery.slice(i, i + size));
+  i += size;
+}
+---
+
+<BaseLayout
+  title="Photo gallery"
+  description="Performance photography — Norah Spradling."
+>
+  <PageHero title="Photo gallery" />
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <section class="flex flex-col gap-4" aria-label="Performance photos">
+      {rows.map((row) => (
+        <div class="flex flex-col gap-4 md:flex-row">
+          {row.map((item) => (
+            <div
+              class="reveal min-w-0 overflow-hidden rounded-xl bg-accent-soft md:[flex:var(--ar)_1_0%]"
+              style={`--ar: ${item.meta.width / item.meta.height}`}
+            >
+              <Image
+                src={item.meta}
+                alt={item.alt}
+                widths={[400, 700, 1000, 1400]}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                class="h-auto w-full"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))}
+        </div>
+      ))}
+    </section>
+    <p class="mt-8 text-sm text-ink-muted">
+      Photo credit: Ben Viatori, Lauren Jaroch, Cassie Dietrich
+    </p>
+  </div>
+</BaseLayout>

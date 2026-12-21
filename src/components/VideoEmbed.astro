@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  youtubeId: string;
+  note?: string;
+  heading?: 'h3' | 'h4';
+}
+
+const { title, youtubeId, note, heading = 'h3' } = Astro.props;
+const Heading = heading;
+---
+
+<div class="overflow-hidden rounded-2xl border border-line bg-accent-soft">
+  <lite-youtube
+    class="lite-yt-full"
+    videoid={youtubeId}
+    title={title}
+    playlabel={`Play video: ${title}`}
+  />
+  <div class="border-t border-line/60 bg-paper px-4 py-4 sm:px-6">
+    <Heading class="font-display text-lg font-semibold text-ink">{title}</Heading>
+    {note && <p class="mt-2 text-sm text-ink-muted">{note}</p>}
+  </div>
+</div>
+
+<style is:global>
+  lite-youtube.lite-yt-full {
+    max-width: none;
+  }
+</style>

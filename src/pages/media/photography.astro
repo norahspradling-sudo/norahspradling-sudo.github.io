@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { photographyExamples } from '../../data/photography';
+import photographerPhoto from '../../assets/images/photography/photographer.jpg';
+
+const exampleGlob = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/images/photography/*.jpg',
+  { eager: true }
+);
+
+const exampleMeta = Object.fromEntries(
+  Object.entries(exampleGlob).map(([path, mod]) => {
+    const file = path.split('/').pop()!;
+    return [file, mod.default];
+  })
+) as Record<string, ImageMetadata>;
+
+const gallery = photographyExamples
+  .map((item) => ({ ...item, meta: exampleMeta[item.file] }))
+  .filter((item) => item.meta);
+
+const landscapes = gallery.filter((item) => item.meta.width >= item.meta.height);
+const portraits = gallery.filter((item) => item.meta.width < item.meta.height);
+---
+
+<BaseLayout
+  title="Photography"
+  description="Photography — Norah Spradling."
+>
+  <PageHero title="Photography" />
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <section
+      class="mb-16 grid items-center gap-8 md:grid-cols-2 md:gap-12"
+      id="headshots"
+      aria-label="Photographer"
+    >
+      <div class="reveal overflow-hidden rounded-xl bg-accent-soft">
+        <Image
+          src={photographerPhoto}
+          alt="Photographer holding a Canon camera to her face, sunglasses resting on her head."
+          widths={[400, 600, 800, 1000]}
+          sizes="(max-width: 768px) 100vw, 45vw"
+          class="h-auto w-full"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+      <p class="reveal text-lg leading-relaxed text-ink-muted">
+        Using a Canon EOS R5, I use photography as an extension of my creative practice and visual storytelling. My work focuses on capturing movement and emotion, blending artistic perspective with an appreciation for composition, light, and atmosphere.
+      </p>
+    </section>
+
+    <section id="gallery" aria-labelledby="h-photos">
+      <h2 id="h-photos" class="reveal font-display text-2xl font-semibold text-ink">
+        Photos
+      </h2>
+      <ul class="mt-8 grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+        {landscapes.map((item) => (
+          <li class="reveal">
+            <div class="overflow-hidden rounded-xl bg-accent-soft">
+              <Image
+                src={item.meta}
+                alt={item.alt}
+                widths={[400, 700, 1000, 1400]}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                class="h-auto w-full"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <ul class="mt-4 grid grid-cols-2 items-start gap-4 lg:grid-cols-3">
+        {portraits.map((item) => (
+          <li class="reveal">
+            <div class="overflow-hidden rounded-xl bg-accent-soft">
+              <Image
+                src={item.meta}
+                alt={item.alt}
+                widths={[400, 700, 1000, 1400]}
+                sizes="(max-width: 1024px) 50vw, 33vw"
+                class="h-auto w-full"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

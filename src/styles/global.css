@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --font-family-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-family-body: "Literata", ui-serif, Georgia, serif;
+  --font-family-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-family-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-family-accent: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Canvas / anchor / flow / spark — warm editorial palette */
-  --color-paper: #fdfbf7;
-  --color-blush: #f5ebea;
-  --color-ink: #2e1629;
-  --color-ink-muted: #6b5a66;
-  --color-accent: #9a002f;
-  --color-accent-hover: #7a0025;
-  --color-accent-soft: #5f2f48;
-  --color-line: rgb(154 0 47 / 0.22);
-  --color-on-accent: #fdfbf7;
+  /* Ivory and charcoal */
+  --color-paper: #f3f0e9;
+  --color-blush: #eae6dc;
+  --color-ink: #171717;
+  --color-ink-muted: #5a5a5a;
+  --color-accent: #171717;
+  --color-accent-hover: #000000;
+  --color-accent-soft: #171717;
+  --color-line: rgb(23 23 23 / 0.18);
+  --color-on-accent: #f3f0e9;
 
   --spacing-safe-top: env(safe-area-inset-top, 0px);
   --spacing-safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -21,9 +22,9 @@
   --spacing-safe-right: env(safe-area-inset-right, 0px);
 
   /* Sticky header offset for anchor links and scroll-into-view */
-  --header-offset: 5rem;
+  --header-offset: 5.75rem;
 
-  /* Fluid typography (Fraunces display) */
+  /* Fluid typography (Cormorant Garamond display) */
   --text-fluid-display: clamp(2.25rem, 4vw + 1.25rem, 3rem);
   --text-fluid-hero: clamp(2.5rem, 7vw, 4rem);
 }
@@ -41,6 +42,16 @@
     padding-bottom: var(--spacing-safe-bottom);
     padding-left: var(--spacing-safe-left);
     padding-right: var(--spacing-safe-right);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
   :focus-visible {
@@ -63,6 +74,13 @@
 @layer utilities {
   .font-display {
     font-family: var(--font-family-display);
+  }
+
+  .font-accent {
+    font-family: var(--font-family-accent);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
   }
 
   .tap-target {

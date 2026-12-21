@@ -12,13 +12,13 @@ const contactEmail = site.email;
 <form
   action={formAction}
   method="POST"
-  class="reveal rounded-2xl border border-line/70 bg-blush shadow-[0_2px_16px_rgba(46,22,41,0.06)]"
+  class="reveal rounded-2xl border border-line/70 bg-blush shadow-[0_2px_16px_rgba(23,23,23,0.06)]"
   aria-label="Contact form"
 >
   <input type="hidden" name="_subject" value="Message from norahspradling.com" />
 
   <header class="border-b border-line/40 bg-gradient-to-br from-paper/80 to-blush px-6 py-7 sm:px-8 sm:py-8">
-    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Direct email</p>
+    <p class="font-accent text-xs text-ink-muted">Direct email</p>
     <a
       href={`mailto:${contactEmail}`}
       class="group mt-3 flex items-start gap-3 rounded-lg outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent/35 focus-visible:ring-offset-2 focus-visible:ring-offset-blush"
@@ -52,7 +52,7 @@ const contactEmail = site.email;
         type="text"
         required
         autocomplete="name"
-        class="w-full rounded-xl border border-line/80 bg-paper/95 px-4 py-3 text-ink shadow-[inset_0_1px_2px_rgba(46,22,41,0.04)] placeholder:text-ink-muted/55 transition focus:border-accent/40 focus:outline-none focus:ring-2 focus:ring-accent/25"
+        class="w-full rounded-xl border border-line/80 bg-paper/95 px-4 py-3 text-ink shadow-[inset_0_1px_2px_rgba(23,23,23,0.04)] placeholder:text-ink-muted/55 transition focus:border-accent/40 focus:outline-none focus:ring-2 focus:ring-accent/25"
         placeholder="Your name"
       />
     </div>
@@ -64,7 +64,7 @@ const contactEmail = site.email;
         type="email"
         required
         autocomplete="email"
-        class="w-full rounded-xl border border-line/80 bg-paper/95 px-4 py-3 text-ink shadow-[inset_0_1px_2px_rgba(46,22,41,0.04)] placeholder:text-ink-muted/55 transition focus:border-accent/40 focus:outline-none focus:ring-2 focus:ring-accent/25"
+        class="w-full rounded-xl border border-line/80 bg-paper/95 px-4 py-3 text-ink shadow-[inset_0_1px_2px_rgba(23,23,23,0.04)] placeholder:text-ink-muted/55 transition focus:border-accent/40 focus:outline-none focus:ring-2 focus:ring-accent/25"
         placeholder="name@email.com"
       />
     </div>
@@ -75,7 +75,7 @@ const contactEmail = site.email;
         name="message"
         rows={5}
         required
-        class="min-h-[9.5rem] w-full resize-y rounded-xl border border-line/80 bg-paper/95 px-4 py-3 text-ink shadow-[inset_0_1px_2px_rgba(46,22,41,0.04)] placeholder:text-ink-muted/55 transition focus:border-accent/40 focus:outline-none focus:ring-2 focus:ring-accent/25"
+        class="min-h-[9.5rem] w-full resize-y rounded-xl border border-line/80 bg-paper/95 px-4 py-3 text-ink shadow-[inset_0_1px_2px_rgba(23,23,23,0.04)] placeholder:text-ink-muted/55 transition focus:border-accent/40 focus:outline-none focus:ring-2 focus:ring-accent/25"
         placeholder="Booking inquiry, availability, reel request…"
       />
     </div>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import VideoEmbed from '../../../components/VideoEmbed.astro';
+import { videos, ruminationProject } from '../../../data/videos';
+
+const ruminationVideos = videos.filter((v) => v.category === 'Rumination');
+---
+
+<BaseLayout
+  title="Rumination"
+  description="Rumination screendance — Norah Spradling."
+>
+  <PageHero title="Screendance" />
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <p class="reveal">
+      <a
+        href="/media/videography#screendance"
+        class="text-sm font-semibold text-ink underline-offset-4 hover:underline"
+      >
+        ← Videography
+      </a>
+    </p>
+    <h2 class="reveal mt-6 font-display text-2xl font-semibold text-ink">
+      {ruminationProject.title}
+    </h2>
+    <p class="reveal mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted">
+      {ruminationProject.summary}
+    </p>
+    <ul class="mt-8 space-y-12">
+      {
+        ruminationVideos.map((v) => (
+          <li class="reveal">
+            <VideoEmbed title={v.title} youtubeId={v.youtubeId} note={v.note} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

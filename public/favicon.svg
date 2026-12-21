@@ -15,10 +15,10 @@
   </text>
   <style>
     .bg {
-      fill: #fdfbf7;
+      fill: #f3f0e9;
     }
     .fg {
-      fill: #2e1629;
+      fill: #171717;
     }
   </style>
 </svg>

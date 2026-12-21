@@ -1,0 +1,32 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  posterId: string;
+}
+
+const { href, title, summary, posterId } = Astro.props;
+---
+
+<a
+  href={href}
+  class="reveal group mt-6 grid overflow-hidden rounded-2xl border border-line bg-paper transition hover:border-ink/40 hover:shadow-md md:grid-cols-[minmax(0,20rem)_1fr] md:items-stretch"
+>
+  <div class="aspect-video w-full bg-ink md:aspect-auto md:min-h-[11rem]">
+    <img
+      src={`https://i.ytimg.com/vi/${posterId}/hqdefault.jpg`}
+      alt=""
+      width="480"
+      height="360"
+      class="h-full w-full object-cover"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="flex flex-1 flex-col justify-center px-4 py-5 sm:px-6">
+    <h3 class="font-display text-xl font-semibold text-ink">{title}</h3>
+    <p class="mt-2 text-sm text-ink-muted">{summary}</p>
+    <span class="mt-4 text-sm font-semibold text-ink group-hover:text-ink/70">Open →</span>
+  </div>
+</a>

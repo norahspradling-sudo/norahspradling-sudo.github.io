@@ -1,14 +1,31 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { aboutContent } from '../../data/about';
+import aboutPhoto from '../../assets/images/about/about.jpg';
 ---
 
-<BaseLayout title="About" description="About Norah Spradling — movement, energy, and current work.">
-  <PageHero title="About" subtitle="Energy and intent matter as much as technique." />
-  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-    <div class="reveal space-y-6 text-lg leading-relaxed text-ink-muted">
-      {aboutContent.narrative.split('\n\n').map((p) => <p>{p}</p>)}
+<BaseLayout title="About Me" description="About Norah Spradling — movement, energy, and current work.">
+  <PageHero title="About Me" />
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="reveal text-lg leading-relaxed text-ink-muted">
+      <div class="mb-5 w-full overflow-hidden rounded-2xl sm:float-left sm:mb-4 sm:mr-8 sm:w-[52%]">
+        <Image
+          src={aboutPhoto}
+          alt="Norah Spradling in a black and white studio dance pose, wearing a leopard-print top."
+          widths={[480, 720, 960]}
+          sizes="(max-width: 640px) 100vw, 46vw"
+          class="h-auto w-full object-cover object-center"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="space-y-6">
+        {aboutContent.narrative.split('\n\n').map((p) => <p>{p}</p>)}
+      </div>
+      <div class="clear-both"></div>
     </div>
     <section class="reveal mt-14" aria-labelledby="current-heading">
       <h2 id="current-heading" class="font-display text-xl font-semibold text-accent">
@@ -20,5 +37,6 @@ import { aboutContent } from '../../data/about';
         ))}
       </ul>
     </section>
+    <p class="mt-14 text-sm text-ink-muted">Photo credit: Katrina Rowe</p>
   </div>
 </BaseLayout>

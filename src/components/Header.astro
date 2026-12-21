@@ -8,7 +8,7 @@ function isActive(href: string): boolean {
   return pathname === href || pathname.startsWith(href + '/');
 }
 
-/** Among sibling links, only the longest matching path is active (avoids /media and /media/videos both “active”). */
+/** Among sibling links, only the longest matching path is active (avoids /media and /media/photography both “active”). */
 function isActiveChild(href: string, peerHrefs: string[]): boolean {
   if (href === '/') return pathname === '/';
   const sorted = [...new Set(peerHrefs)].sort((a, b) => b.length - a.length);
@@ -28,18 +28,18 @@ function isActiveChild(href: string, peerHrefs: string[]): boolean {
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a
       href="/"
-      class="font-display flex items-center gap-2 text-xl font-semibold tracking-tight text-paper transition-colors hover:text-paper/85 sm:gap-2.5 sm:text-2xl"
+      class="flex items-center transition-opacity hover:opacity-85"
+      aria-label={`${site.name} — home`}
     >
       <img
-        src="/norah%20dance%20icon.png"
+        src="/ns-monogram-ivory.png"
         alt=""
-        class="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11"
-        width="44"
-        height="44"
+        class="h-12 w-auto shrink-0 object-contain sm:h-14"
+        width="92"
+        height="56"
         loading="eager"
         fetchpriority="high"
       />
-      {site.name}
     </a>
 
     <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
@@ -162,7 +162,7 @@ function isActiveChild(href: string, peerHrefs: string[]): boolean {
                 </li>
               ) : (
                 <li class="pt-2">
-                  <p class="px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                  <p class="font-accent px-3 pb-1 text-xs text-ink-muted">
                     {item.label}
                   </p>
                   <ul class="flex flex-col gap-0.5 border-l border-line/80 pl-2">
@@ -354,7 +354,7 @@ function isActiveChild(href: string, peerHrefs: string[]): boolean {
   }
 
   dialog#mobile-nav::backdrop {
-    background: rgb(46 22 41 / 0.45);
+    background: rgb(23 23 23 / 0.45);
   }
 
   /* Smooth open: backdrop fades in, panel eases up slightly */
@@ -380,11 +380,11 @@ function isActiveChild(href: string, peerHrefs: string[]): boolean {
 
   @keyframes mobile-nav-backdrop-in {
     from {
-      background: rgb(46 22 41 / 0);
+      background: rgb(23 23 23 / 0);
     }
 
     to {
-      background: rgb(46 22 41 / 0.45);
+      background: rgb(23 23 23 / 0.45);
     }
   }
 

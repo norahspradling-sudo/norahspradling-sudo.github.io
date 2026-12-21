@@ -4,8 +4,8 @@ import ReelEmbed from '../components/landing/ReelEmbed.astro';
 import HeroActionImage from '../components/landing/HeroActionImage.astro';
 import { site } from '../data/navigation';
 import { siteMedia } from '../data/site-media';
-import heroImage from '../assets/images/hero/hero-action.svg';
-import heroHomePortrait from '../assets/images/hero/hero-home-portrait.png';
+import heroImage from '../assets/images/hero/hero-action.jpg';
+import heroHomePortrait from '../assets/images/hero/headshot-1.jpg';
 ---
 
 <BaseLayout title={site.name} description={`${site.name} — ${site.logline}`}>
@@ -14,8 +14,7 @@ import heroHomePortrait from '../assets/images/hero/hero-home-portrait.png';
       class="mx-auto grid max-w-6xl gap-8 px-4 pt-10 pb-8 sm:px-6 sm:pt-14 sm:pb-10 sm:gap-10 lg:grid-cols-2 lg:items-center"
     >
       <div class="min-w-0">
-        <p class="reveal text-xs font-semibold uppercase tracking-[0.25em] text-accent">Portfolio</p>
-        <h1 class="reveal reveal-delay-1 mt-4 font-display text-fluid-hero font-semibold leading-[1.08] tracking-tight text-ink">
+        <h1 class="reveal reveal-delay-1 font-display text-fluid-hero font-semibold leading-[1.05] text-ink">
           {site.name}
         </h1>
         <p class="reveal reveal-delay-2 mt-6 max-w-3xl text-lg leading-relaxed text-ink-muted sm:text-xl">
@@ -24,30 +23,12 @@ import heroHomePortrait from '../assets/images/hero/hero-home-portrait.png';
       </div>
       <div class="reveal reveal-delay-1 min-w-0 lg:justify-self-end lg:w-full lg:max-w-xl">
         <HeroActionImage src={heroHomePortrait} alt={siteMedia.homeHeroPortraitAlt} />
+        <p class="mt-3 text-sm text-ink-muted">Photo credit: Cassie Dietrich</p>
       </div>
     </div>
   </section>
 
   <ReelEmbed youtubeId={siteMedia.reelYoutubeId} title="Performance reel" />
-
-  <section class="border-b border-line/60 bg-paper">
-    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-      <p class="reveal mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">My work</p>
-      <a
-        href={siteMedia.latestWorkHref}
-        class="reveal flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/15 bg-accent-soft px-4 py-3 text-sm text-paper transition hover:border-white/25 sm:px-5"
-      >
-        <span class="font-semibold uppercase tracking-wider text-paper">{siteMedia.latestWorkLabel}</span>
-        <span class="text-paper/80">See new clips in the video library →</span>
-      </a>
-      <div class="reveal mt-4 rounded-xl border border-line/70 bg-paper px-4 py-3 sm:px-5">
-        <p class="text-[0.65rem] font-semibold uppercase tracking-[0.23em] text-accent">News</p>
-        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-          New performances, collaborations, and behind-the-scenes updates are posted regularly in the media library.
-        </p>
-      </div>
-    </div>
-  </section>
 
   <section class="border-b border-line/60 bg-paper">
     <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:gap-12 sm:px-6 sm:py-20 lg:grid-cols-2 lg:items-center">
@@ -69,6 +50,7 @@ import heroHomePortrait from '../assets/images/hero/hero-home-portrait.png';
       </div>
       <div class="reveal order-1 lg:order-2">
         <HeroActionImage src={heroImage} alt={siteMedia.heroImageAlt} parallax />
+        <p class="mt-3 text-sm text-ink-muted">Photo credit: Cassie Dietrich</p>
       </div>
     </div>
   </section>
